@@ -18,7 +18,7 @@ public class Solution_1 {
         String r = Arrays.stream(arr).
             mapToObj(s -> String.valueOf(s))
             .collect(Collectors.joining(" "));
-        System.out.println(r);
+        System.out.println("[" + r + "]");
     }
     
     public static void main(String[] args) {
