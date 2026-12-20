@@ -8,7 +8,7 @@ public class Solution_2 {
     public static int maxHourGlassSum(int[][] arr) {
         // x = row, y = column
         // x,y = top left corner of the hour glass
-        int maxSum = 0;
+        int maxSum = Integer.MIN_VALUE;
         for (int x = 0; x <= 3; x++) {
             for (int y = 0; y <= 3; y++) {
                 int top = arr[x][y] + arr[x][y+1] + arr[x][y+2];
@@ -28,7 +28,7 @@ public class Solution_2 {
             .toArray();
         return arr;
     }
-    
+
     public static void main(String[] args) {
         try(Scanner sc = new Scanner(System.in)) {
             int[][] arr = new int[6][]; 
