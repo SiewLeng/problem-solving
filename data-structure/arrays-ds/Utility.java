@@ -23,7 +23,7 @@ public class Utility {
     }
 
     public static int[] convertLineToIntArray(String s) {
-        int[] arr = Arrays.stream(s.split(" "))
+        int[] arr = Arrays.stream(s.trim().split(" "))
             .map(i -> Integer.valueOf(i))
             .mapToInt(n -> n)
             .toArray();
