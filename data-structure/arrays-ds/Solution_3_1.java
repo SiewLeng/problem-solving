@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-public class Solution_3 {
+public class Solution_3_1 {
 
     public static void processQueries(int arrSize, int[][] queries) {
         int lastAnswer = 0;
@@ -20,7 +20,8 @@ public class Solution_3 {
                     int idx = (x ^ lastAnswer) % arrSize;
                     int[] newArr = new int[arr[idx].length + 1];
                     if (arr[idx].length > 0) {
-                        System.arraycopy(arr[idx], 0, newArr, 0, arr[idx].length);
+                        // System.arraycopy(arr[idx], 0, newArr, 0, arr[idx].length);
+                        newArr = Arrays.copyOfRange(arr[idx], 0, arr[idx].length + 1);
                     }
                     newArr[arr[idx].length] = y;
                     arr[idx] = newArr;
