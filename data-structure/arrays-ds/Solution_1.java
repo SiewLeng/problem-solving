@@ -1,8 +1,6 @@
 // https://www.hackerrank.com/challenges/arrays-ds/problem?isFullScreen=true
 
-import java.util.Arrays;
 import java.util.Scanner;
-import java.util.stream.Collectors;
 
 public class Solution_1 {
 
@@ -13,13 +11,6 @@ public class Solution_1 {
         }
         System.arraycopy(reverseArray, 0, arr, 0, reverseArray.length);
     }
-
-    public static void printArray(int[] arr) {
-        String r = Arrays.stream(arr).
-            mapToObj(s -> String.valueOf(s))
-            .collect(Collectors.joining(" "));
-        System.out.println("[" + r + "]");
-    }
     
     public static void main(String[] args) {
         try(Scanner sc = new Scanner(System.in)) {
@@ -29,7 +20,7 @@ public class Solution_1 {
                 arr[i] = sc.nextInt();
             }
             reverseArray(arr);
-            printArray(arr);
+            Utility.printIntArray(arr);
         } catch (Exception e) {
         }
     } 

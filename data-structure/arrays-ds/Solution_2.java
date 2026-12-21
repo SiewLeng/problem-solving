@@ -1,6 +1,5 @@
 // https://www.hackerrank.com/challenges/2d-array/problem?isFullScreen=true
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Solution_2 {
@@ -21,19 +20,11 @@ public class Solution_2 {
         return maxSum;
     }
 
-    public static int[] convertLineToIntArray(String s) {
-        int[] arr = Arrays.stream(s.split(" "))
-            .map(i -> Integer.valueOf(i))
-            .mapToInt(n -> n)
-            .toArray();
-        return arr;
-    }
-
     public static void main(String[] args) {
         try(Scanner sc = new Scanner(System.in)) {
             int[][] arr = new int[6][]; 
             for (int count = 0; count < 6; count++) {
-                arr[count] = convertLineToIntArray(sc.nextLine());
+                arr[count] = Utility.convertLineToIntArray(sc.nextLine());
             }
             System.out.println(maxHourGlassSum(arr));
         }
