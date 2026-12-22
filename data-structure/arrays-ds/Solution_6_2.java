@@ -16,10 +16,8 @@ public class Solution_6_2 {
         // i starts at 0
         // A[-1] = A[0]  = 0 at the start
         Long[] DArray = new Long[n]; // all D[i] = null
-        for (int i = 0; i < DArray.length; i++) {
-            DArray[i] = Long.valueOf(0);
-        }
         List<Long> D = new ArrayList<>(Arrays.asList(DArray));
+        D.replaceAll(i -> Long.valueOf(0));
         for (int[] query: queries) {
             int a = query[0];
             int b = query[1];
@@ -35,10 +33,8 @@ public class Solution_6_2 {
             }
         }
         Long[] AArray = new Long[n]; // all AArray[i] = null
-        for (int i = 0; i < AArray.length; i++) {
-            AArray[i] = Long.valueOf(0);
-        }
         List<Long> A = new ArrayList<>(Arrays.asList(AArray));
+        A.replaceAll(i -> Long.valueOf(0));
         A.set(0, 0 + D.get(0)); // A[0] = A[-1] + D[0]
         Long max = A.get(0);
         for (int i = 1; i < n; i++) {
