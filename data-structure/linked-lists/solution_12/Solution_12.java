@@ -1,12 +1,9 @@
+// https://www.hackerrank.com/challenges/detect-whether-a-linked-list-contains-a-cycle/problem?isFullScreen=true
+
 package solution_12;
 
 import java.io.*;
-import java.math.*;
-import java.security.*;
-import java.text.*;
 import java.util.*;
-import java.util.concurrent.*;
-import java.util.regex.*;
 
 public class Solution_12 {
 
@@ -40,16 +37,6 @@ public class Solution_12 {
         }
     }
 
-    public static void printSinglyLinkedList(SinglyLinkedListNode node, String sep, BufferedWriter bufferedWriter) throws IOException {
-        while (node != null) {
-            bufferedWriter.write(String.valueOf(node.data));
-            node = node.next;
-            if (node != null) {
-                bufferedWriter.write(sep);
-            }
-        }
-    }
-
     // Complete the hasCycle function below.
 
     /*
@@ -62,14 +49,24 @@ public class Solution_12 {
      *
      */
     static boolean hasCycle(SinglyLinkedListNode head) {
-
-
+        SinglyLinkedListNode pointer_1 = head;
+        SinglyLinkedListNode pointer_2 = head;
+        // 1 -> 2 -> 3 -> 4 -> null
+        // 1 -> 2 -> 3 -> 4 -> 2 
+        while (pointer_1.next != null && pointer_2.next != null && pointer_2.next.next != null) {
+            pointer_1 = pointer_1.next;
+            pointer_2 = pointer_2.next.next;
+            if (pointer_1 == pointer_2) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) throws IOException {
-        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+        BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(System.out));
 
         int tests = scanner.nextInt();
         scanner.skip("(\r\n|[\n\r\u2028\u2029\u0085])?");
