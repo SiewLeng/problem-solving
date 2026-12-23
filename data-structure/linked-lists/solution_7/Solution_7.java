@@ -100,7 +100,7 @@ class Result {
             next.next = curr;
             next = curr;
         }
-        if (curr != null) curr.next = null;
+        if (next != null) next.next = null;
         SinglyLinkedListNode oldhead = curr;
 
         list.head = oldtail;
