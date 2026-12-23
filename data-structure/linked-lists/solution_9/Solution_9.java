@@ -38,30 +38,32 @@ class SinglyLinkedList {
     }
      
     public static void mergeHeadToSinglyLinkedList(SinglyLinkedList listWithHeadToRemoved, SinglyLinkedList mergedList) {
-        SinglyLinkedListNode headNext = listWithHeadToRemoved.head.next;
+        if (listWithHeadToRemoved.head != null) {
+            SinglyLinkedListNode headNext = listWithHeadToRemoved.head.next;
 
-        // the tail of mergedList = the head of listWithHeadToRemoved
-        if (mergedList.tail == null) {
-            mergedList.tail = listWithHeadToRemoved.head;
-        } else {
-            mergedList.tail.next = listWithHeadToRemoved.head;
-            mergedList.tail = mergedList.tail.next;
+            // the tail of mergedList = the head of listWithHeadToRemoved
+            if (mergedList.tail == null) {
+                mergedList.tail = listWithHeadToRemoved.head;
+            } else {
+                mergedList.tail.next = listWithHeadToRemoved.head;
+                mergedList.tail = mergedList.tail.next;
+            }
+            mergedList.tail.next = null;
+            
+            // if the mergeList is empty
+            if (mergedList.head == null) {
+                mergedList.head = mergedList.tail;
+            }
+            
+            // update head of listWithHeadToRemoved
+            listWithHeadToRemoved.head = headNext;
         }
-        mergedList.tail.next = null;
-        
-        // if the mergeList is empty
-        if (mergedList.head == null) {
-            mergedList.head = mergedList.tail;
-        }
-        
-        // update head of listWithHeadToRemoved
-        listWithHeadToRemoved.head = headNext;
     }
 
     public static SinglyLinkedList mergeLists(SinglyLinkedList listA, SinglyLinkedList listB) {
         SinglyLinkedList mergeList = new SinglyLinkedList();
 
-        while (listA.head != null && listB != null) {
+        while (listA.head != null && listB.head != null) {
             if (listA.head.data <= listB.head.data) {
                 mergeHeadToSinglyLinkedList(listA, mergeList);
             } else {
@@ -92,7 +94,7 @@ class SinglyLinkedListNode {
     
 }
 
-public class Soluton_9 {
+public class Solution_9 {
 
     public static SinglyLinkedList getASingleLinkedList(BufferedReader br) throws IOException {
         int n = Utility.convertLineToInt(br.readLine().trim());
