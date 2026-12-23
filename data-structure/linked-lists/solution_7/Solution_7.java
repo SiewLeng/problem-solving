@@ -101,7 +101,7 @@ class Result {
             next = curr;
         }
         if (next != null) next.next = null;
-        SinglyLinkedListNode oldhead = curr;
+        SinglyLinkedListNode oldhead = next;
 
         list.head = oldtail;
         list.tail = oldhead;
@@ -148,6 +148,7 @@ public class Solution_7 {
             for (SinglyLinkedList list: lists) {
                 SinglyLinkedListNode head = Result.reverse_2(list);
                 SinglyLinkedListPrintHelper.printList(bw, head, " ");
+                bw.newLine();
             }
         } catch (Exception e) {
         }
