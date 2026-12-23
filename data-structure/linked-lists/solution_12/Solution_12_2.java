@@ -1,0 +1,111 @@
+// https://www.hackerrank.com/challenges/detect-whether-a-linked-list-contains-a-cycle/problem?isFullScreen=true
+
+package solution_12;
+
+import java.io.*;
+import java.util.*;
+
+public class Solution_12_2 {
+
+    static class SinglyLinkedListNode {
+        public int data;
+        public SinglyLinkedListNode next;
+
+        public SinglyLinkedListNode(int nodeData) {
+            this.data = nodeData;
+            this.next = null;
+        }
+    }
+
+    static class SinglyLinkedList {
+        public SinglyLinkedListNode head;
+        public SinglyLinkedListNode tail;
+
+        public SinglyLinkedList() {
+            this.head = null;
+            this.tail = null;
+        }
+
+        public void insertNode(int nodeData) {
+            SinglyLinkedListNode node = new SinglyLinkedListNode(nodeData);
+            if (this.head == null) {
+                this.head = node;
+            } else {
+                this.tail.next = node;
+            }
+            this.tail = node;
+        }
+    }
+
+    // Complete the hasCycle function below.
+
+    /*
+     * For your reference:
+     *
+     * SinglyLinkedListNode {
+     *     int data;
+     *     SinglyLinkedListNode next;
+     * }
+     *
+     */
+    static boolean hasCycle(SinglyLinkedListNode head) {
+        SinglyLinkedListNode pointer_1 = head;
+        SinglyLinkedListNode pointer_2 = head;
+        // 1 -> 2 -> 3 -> 4 -> null
+        // 1 -> 2 -> 3 -> 4 -> 2 
+        while (pointer_1.next != null && pointer_2.next != null && pointer_2.next.next != null) {
+            pointer_1 = pointer_1.next;
+            pointer_2 = pointer_2.next.next;
+            if (pointer_1 == pointer_2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static final Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) throws IOException {
+        BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(System.out));
+
+        int tests = scanner.nextInt();
+        scanner.skip("(\r\n|[\n\r\u2028\u2029\u0085])?");
+
+        for (int testsItr = 0; testsItr < tests; testsItr++) {
+            int index = scanner.nextInt();
+            scanner.skip("(\r\n|[\n\r\u2028\u2029\u0085])?");
+
+            SinglyLinkedList llist = new SinglyLinkedList();
+
+            int llistCount = scanner.nextInt();
+            scanner.skip("(\r\n|[\n\r\u2028\u2029\u0085])?");
+
+            for (int i = 0; i < llistCount; i++) {
+                int llistItem = scanner.nextInt();
+                scanner.skip("(\r\n|[\n\r\u2028\u2029\u0085])?");
+
+                llist.insertNode(llistItem);
+            }
+            
+            // if 0 <= index <= llistCount - 1
+            // the tail in the list will be linked to node with position specifed by index
+            // but the tail remains at same position
+            if (index >= 0 && index <= llistCount - 1) {
+                SinglyLinkedListNode linkedNode = llist.head;
+                for (int i = 1; i <= index; i++) {
+                    linkedNode = linkedNode.next;
+                }
+                llist.tail.next = linkedNode;
+            }
+
+            boolean result = hasCycle(llist.head);
+
+            bufferedWriter.write(String.valueOf(result ? 1 : 0));
+            bufferedWriter.newLine();
+        }
+
+        bufferedWriter.close();
+
+        scanner.close();
+    }
+}

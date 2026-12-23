@@ -5,7 +5,7 @@ package solution_12;
 import java.io.*;
 import java.util.*;
 
-public class Solution_12 {
+public class Solution_12_1 {
 
     static class SinglyLinkedListNode {
         public int data;
@@ -86,7 +86,10 @@ public class Solution_12 {
 
                 llist.insertNode(llistItem);
             }
-          
+            
+            // if index < 0 or >= llistCount, the tail in the list will be linked to a new node with data of -1.
+            // Otherwise, the tail in the list will be linked to node with position specifed by index
+
           	SinglyLinkedListNode extra = new SinglyLinkedListNode(-1);
             SinglyLinkedListNode temp = llist.head;
 
@@ -101,9 +104,6 @@ public class Solution_12 {
             }
       
       		temp.next = extra;
-
-            // if index < 0 or >= llistCount, the last element in the list will be linked to a new node with data -1.
-            // if the index is positive, the last element in the list will be linked to node with position specifed by index
 
             boolean result = hasCycle(llist.head);
 
