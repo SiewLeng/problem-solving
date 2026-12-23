@@ -90,6 +90,7 @@ public class Solution_12_2 {
             // if 0 <= index <= llistCount - 1
             // the tail in the list will be linked to node with position specifed by index
             // but the tail remains at same position
+            
             if (index >= 0 && index <= llistCount - 1) {
                 SinglyLinkedListNode linkedNode = llist.head;
                 for (int i = 1; i <= index; i++) {
