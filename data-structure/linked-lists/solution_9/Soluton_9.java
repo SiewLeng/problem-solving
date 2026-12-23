@@ -62,7 +62,7 @@ class SinglyLinkedList {
         SinglyLinkedList mergeList = new SinglyLinkedList();
 
         while (listA.head != null && listB != null) {
-            if (listA.head.data <= listA.head.data) {
+            if (listA.head.data <= listB.head.data) {
                 mergeHeadToSinglyLinkedList(listA, mergeList);
             } else {
                 mergeHeadToSinglyLinkedList(listB, mergeList);
