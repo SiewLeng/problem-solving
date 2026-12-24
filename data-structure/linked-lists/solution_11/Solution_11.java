@@ -77,7 +77,6 @@ class SinglyLinkedList {
                 bw.write(sep);
             }
         }
-
     }
 }
 
