@@ -1,6 +1,6 @@
 // https://www.hackerrank.com/challenges/reverse-a-doubly-linked-list/problem?isFullScreen=true
 
-package solution_16;
+package solution_15;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -88,7 +88,7 @@ class DoublyLinkedList {
     }
 }
 
-public class Solution_16 {
+public class Solution_15 {
     
     public static void main(String[] args) {
         try(
