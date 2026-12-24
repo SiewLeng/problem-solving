@@ -61,6 +61,7 @@ class SinglyLinkedList {
                 curr.next = null;
 
                 // update the curr to prev since curr is removed
+                // on next iteration next will be curr
                 curr = prev;
                 next = curr.next;
                 if (next == null) this.tail = prev;
