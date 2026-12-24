@@ -65,7 +65,7 @@ class SinglyLinkedList {
             bw.write(String.valueOf(node.data));
             node = node.next;
             if (node != null) {
-                 bw.write(sep);
+                bw.write(sep);
             }
         }
     }
