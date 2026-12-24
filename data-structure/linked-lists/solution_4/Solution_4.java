@@ -29,6 +29,17 @@ class SinglyLinkedList {
         this.tail = null;
     }
 
+    public SinglyLinkedListNode getNodeByPosition(int position) {
+        if (position >= 0 && position <= size - 1) {
+            SinglyLinkedListNode node = this.head;
+            for (int i = 1; i <= position; i++) {
+                node = node.next;
+            }
+            return node;
+        }
+        return null;
+    }
+
     public void insertNodeAtPosition(int nodeData, int position) {
         SinglyLinkedListNode node = new SinglyLinkedListNode(nodeData);
         if (this.head == null) {
@@ -43,22 +54,12 @@ class SinglyLinkedList {
             // firstNode has index of position - 1
             // secondNode has index of position
             if (position >= 0 && position <= size) {
-                if (position == 0) {
-                    node.next = this.head;
-                    this.head = node;
-                } else {
-                    // position >= 1
-                    SinglyLinkedListNode firstNode = this.head;
-                    for (int i = 1; i <= position - 1; i++) {
-                        firstNode = firstNode.next;
-                    }
-                    SinglyLinkedListNode secondNode = firstNode.next;
-                    firstNode.next = node;
-                    node.next = secondNode;
-                    if (position == size) {
-                        this.tail = node;
-                    }
-                }
+                SinglyLinkedListNode firstNode = getNodeByPosition(position - 1);
+                SinglyLinkedListNode secondNode = getNodeByPosition(position);
+                if (firstNode != null) firstNode.next = node;
+                node.next = secondNode;
+                if (position == 0) this.head = node;
+                if (position == size) this.tail = node; 
                 this.size += 1;
             }
         }
