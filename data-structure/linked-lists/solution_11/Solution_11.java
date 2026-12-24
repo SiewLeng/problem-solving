@@ -58,6 +58,11 @@ class SinglyLinkedList {
                 // remove curr
                 // link pre to next
                 prev.next = next;
+                curr.next = null;
+
+                // update the curr to prev since curr is removed
+                curr = prev;
+                next = curr.next;
                 if (next == null) this.tail = prev;
             }
         }
@@ -66,12 +71,13 @@ class SinglyLinkedList {
     public void printSinglyLinkedList(BufferedWriter bw, String sep) throws IOException {
         SinglyLinkedListNode node = this.head;
         while (node != null) {
-            System.out.print(String.valueOf(node.data));
+            bw.write(String.valueOf(node.data));
             node = node.next;
             if (node != null) {
-                System.out.print(sep);
+                bw.write(sep);
             }
         }
+
     }
 }
 
@@ -86,18 +92,22 @@ public class Solution_11 {
         return llist;
     }
     
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         try(
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out))) {
-            int testCases = Utility.convertLineToInt(br.readLine());
-            for (int i = 0; i < testCases; i++) {
-                SinglyLinkedList llist = getSinglyLinkedList(br);
+            int t = Utility.convertLineToInt(br.readLine());
+            SinglyLinkedList[] llists = new SinglyLinkedList[t];
+            for (int i = 0; i < t; i++) {
+                llists[i] = getSinglyLinkedList(br);
+            }
+            for (int i = 0; i < t; i++) {
+                SinglyLinkedList llist = llists[i];
                 llist.removeDuplicatedValues();
                 llist.printSinglyLinkedList(bw, " ");
                 bw.newLine();
             }
-        } catch (Exception e) {
+            
         }
     }
     
