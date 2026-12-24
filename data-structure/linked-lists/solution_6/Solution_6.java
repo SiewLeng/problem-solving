@@ -50,68 +50,17 @@ class SinglyLinkedList {
 
 class Result {
 
-    public static void reversePrint(SinglyLinkedList list) {
-        // prev -> curr -> next
-        // null -> head -> node1 -> node2 -> tail -> null; 
-        // null <- head  node1 -> node2 -> tail -> null; curr = head
-        // null <- head <- node1 node2 -> tail -> null;  curr = node1
-        // null <- head <- node1 <- node2 tail -> null;  curr = node2
-        // null <- head <- node1 <- node2 <- tail null;  curr = tail
-
-        if (list.head != list.tail) {
-            SinglyLinkedListNode prev = null;
-            SinglyLinkedListNode curr = list.head;
-            SinglyLinkedListNode next = null;
-            while (curr!= null) {
-                next = curr.next;
-                if (prev == null) list.tail = curr;
-                if (next == null) list.head = curr; 
-                // rewire the link
-                curr.next = prev;
-                // curr move to next
-                prev = curr;
-                curr = next;
-            }
-        }
-        SinglyLinkedListPrintHelper.printList(list.head, "\n");
-        System.out.println("");
-    }
-
-    public static void reversePrint(SinglyLinkedListNode llist) {
+    public static void reversePrint(BufferedWriter bw, String sep, SinglyLinkedList list) throws IOException {
         Deque<SinglyLinkedListNode> stack = new ArrayDeque<>();
-        SinglyLinkedListNode curr = llist;
-        // stack: head, ........, tail
+        SinglyLinkedListNode curr = list.head;
         while (curr != null) {
             stack.push(curr);
             curr = curr.next;
         }
-        SinglyLinkedListNode head = stack.pop();
-        SinglyLinkedListNode next = head;
-        // curr -> next
-        // head -> node1 -> node2 -> tail
-        // head -> node1 -> node2 <- tail; curr = node2
-        // head -> node1 <- node2 <- tail; curr = node1
-        // head <- node1 <- node2 <- tail; curr = head
-        // null <- head <- node1 <- node2 <- tail; 
         while (!stack.isEmpty()) {
-            curr = stack.pop();
-            next.next = curr;
-            next = curr;
-        }
-        if (curr != null) curr.next = null;
-        SinglyLinkedListPrintHelper.printList(head, "\n");
-        System.out.println("");
-    }
-}
-
-class SinglyLinkedListPrintHelper {
-    public static void printList(SinglyLinkedListNode node, String sep) {
-        while (node != null) {
-            System.out.print(node.data);
-            node = node.next;
-            if (node != null) {
-                System.out.print(sep);
-            }
+            SinglyLinkedListNode node = stack.pop();
+            bw.write(String.valueOf(node.data));
+            if (!stack.isEmpty()) bw.write(sep); 
         }
     }
 }
@@ -140,8 +89,8 @@ public class Solution_6 {
                 }
             });
             for (SinglyLinkedList list: lists) {
-                // Result.reversePrint(list);
-                Result.reversePrint(list.head);
+                Result.reversePrint(bw, "\n", list);
+                bw.newLine();
             }
         } catch (Exception e) {
         }
