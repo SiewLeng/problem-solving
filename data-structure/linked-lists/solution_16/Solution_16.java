@@ -7,9 +7,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
 import java.util.List;
 import java.util.stream.IntStream;
 import utility.Utility;
@@ -52,22 +50,28 @@ class DoublyLinkedList {
 
     public void reverse() {
         if (this.head != this.tail) {
-            DoublyLinkedListNode prev = null;
             DoublyLinkedListNode curr = this.head;
-            DoublyLinkedListNode next = null;
+            DoublyLinkedListNode prev = curr.prev;
+            DoublyLinkedListNode next = curr.next;
             // null -> head -> node1 -> tail-> null 
             // null <- head    node1 -> tail-> null, curr = head
             // null <- head <- node1    tail-> null, curr = node1
             // null <- head <- node1 <- tail   null, curr = tail
             while (curr != null) {
-                prev = curr.prev;
-                next = curr.next;
-                
+                if (prev == null) {
+                    // make the old head to be the tail
+                    this.tail = curr;
+                } else if (next == null) {
+                    // make the old tail to be the head
+                }   this.head = curr;
+
                 // update curr's links
                 curr.next = prev;
                 curr.prev = next;
-            
+                
+                prev = curr;
                 curr = next;
+                next = (curr != null) ? curr.next : null;
             }
         }
     }
@@ -108,6 +112,7 @@ public class Solution_16 {
                 }
             });
             for (DoublyLinkedList list: lists) {
+                list.reverse();
                 list.printDoublyLinkedList(bw, " ");
                 bw.newLine();
             }
