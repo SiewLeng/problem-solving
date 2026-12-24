@@ -61,9 +61,8 @@ class Result {
         if (list.head != list.tail) {
             SinglyLinkedListNode prev = null;
             SinglyLinkedListNode curr = list.head;
-            SinglyLinkedListNode next = null;
+            SinglyLinkedListNode next = curr.next;
             while (curr!= null) {
-                next = curr.next;
                 // make the old head to be tail
                 if (prev == null) list.tail = curr; 
                 // make the old tail to be head
@@ -73,6 +72,7 @@ class Result {
                 // curr move to next
                 prev = curr;
                 curr = next;
+                next = curr != null ? curr.next : null;
             }
         }
         return list.head;
@@ -146,7 +146,7 @@ public class Solution_7 {
                 }
             });
             for (SinglyLinkedList list: lists) {
-                SinglyLinkedListNode head = Result.reverse_2(list);
+                SinglyLinkedListNode head = Result.reverse_1(list);
                 SinglyLinkedListPrintHelper.printList(bw, head, " ");
                 bw.newLine();
             }
