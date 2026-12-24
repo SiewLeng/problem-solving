@@ -7,6 +7,8 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.List;
 import utility.Utility;
 
 class SinglyLinkedListNode {
@@ -29,16 +31,27 @@ class SinglyLinkedList {
         this.tail = null;
     }
 
-    public SinglyLinkedListNode getNodeByPosition(int position) {
-        if (position >= 0 && position <= size - 1) {
-            SinglyLinkedListNode node = this.head;
+    public List<SinglyLinkedListNode> getPrevCurrNextByPosition(int position) {
+        // curr has index of position 
+        // prev has index of position - 1
+        // next has index of position + 1
+        // head has index of 0
+        if (position >= 0 && position <= size) {
+            SinglyLinkedListNode prev = null;
+            SinglyLinkedListNode curr = this.head;
+            SinglyLinkedListNode next = curr.next;
+                
             for (int i = 1; i <= position; i++) {
-                node = node.next;
+                prev = curr;
+                curr = next;
+                next = curr != null ? curr.next : null;
             }
-            return node;
+
+            List<SinglyLinkedListNode> arr = Arrays.asList(prev, curr, next);
+            return arr;
         }
         return null;
-    }
+    } 
 
     public void insertNodeAtPosition(int nodeData, int position) {
         SinglyLinkedListNode node = new SinglyLinkedListNode(nodeData);
@@ -50,16 +63,16 @@ class SinglyLinkedList {
         } else {
             // head -> null            (1 item)
             // head -> tail -> null    (2 item)
-            // new node is inserted between firstNode and secondNode
-            // firstNode has index of position - 1
-            // secondNode has index of position
+            // prev -> curr
+            // new node is inserted between prev and curr
             if (position >= 0 && position <= size) {
-                SinglyLinkedListNode firstNode = getNodeByPosition(position - 1);
-                SinglyLinkedListNode secondNode = getNodeByPosition(position);
-                if (firstNode != null) firstNode.next = node;
-                node.next = secondNode;
-                if (position == 0) this.head = node;
-                if (position == size) this.tail = node; 
+                List<SinglyLinkedListNode> currPrevNext = getPrevCurrNextByPosition(position);
+                SinglyLinkedListNode prev = currPrevNext.get(0);
+                SinglyLinkedListNode curr = currPrevNext.get(1);
+                if (prev != null) prev.next = node;
+                node.next = curr;
+                if (prev == null) this.head = node;
+                if (curr == null) this.tail = node; 
                 this.size += 1;
             }
         }
