@@ -45,10 +45,10 @@ class SinglyLinkedList {
     public void printSinglyLinkedList(BufferedWriter bw, String sep) throws IOException {
         SinglyLinkedListNode node = this.head;
         while (node != null) {
-            System.out.print(String.valueOf(node.data));
+            bw.write(String.valueOf(node.data));
             node = node.next;
             if (node != null) {
-                System.out.print(sep);
+                bw.write(sep);
             }
         }
     }
