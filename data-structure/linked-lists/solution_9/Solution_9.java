@@ -30,6 +30,37 @@ class SinglyLinkedList {
         }
     }
 
+    public void insertNode(SinglyLinkedListNode node) {
+        if (node.next == null) {
+            if (this.head == null) {
+                // head = null & tail = null
+                this.head = node;
+                this.tail = node;
+            } else {
+                // head -> null and head = tail (1 item)
+                // head -> tail -> null         (2 item)
+                // head -> ... -> tail -> null  (3 or more)
+                this.tail.next = node;
+                this.tail = node;
+            }
+        }
+    }
+
+    public SinglyLinkedListNode removeHead() {
+        if (this.head != null) {
+            SinglyLinkedListNode removedHead = this.head;
+            SinglyLinkedListNode nextHead = this.head.next;
+            this.head = nextHead;
+            removedHead.next = null;
+            return removedHead;
+        }
+        return null;
+    }
+
+    public boolean isEmpty() {
+        return this.head == null;
+    }
+
     public void printSinglyLinkedList(BufferedWriter bw, String sep) throws IOException {
         SinglyLinkedListNode curr = this.head;
         while (curr != null) {
@@ -39,46 +70,23 @@ class SinglyLinkedList {
         }
     }
      
-    public static void mergeHeadToSinglyLinkedList(SinglyLinkedList listWithHeadToRemoved, SinglyLinkedList mergedList) {
-        if (listWithHeadToRemoved.head != null) {
-            SinglyLinkedListNode headNext = listWithHeadToRemoved.head.next;
-
-            // the tail of mergedList = the head of listWithHeadToRemoved
-            if (mergedList.tail == null) {
-                mergedList.tail = listWithHeadToRemoved.head;
-            } else {
-                mergedList.tail.next = listWithHeadToRemoved.head;
-                mergedList.tail = mergedList.tail.next;
-            }
-            mergedList.tail.next = null;
-            
-            // if the mergeList is empty
-            if (mergedList.head == null) {
-                mergedList.head = mergedList.tail;
-            }
-            
-            // update head of listWithHeadToRemoved
-            listWithHeadToRemoved.head = headNext;
-        }
-    }
-
     public static SinglyLinkedList mergeLists(SinglyLinkedList listA, SinglyLinkedList listB) {
         SinglyLinkedList mergeList = new SinglyLinkedList();
 
-        while (listA.head != null && listB.head != null) {
+        while (!listA.isEmpty() && !listB.isEmpty()) {
             if (listA.head.data <= listB.head.data) {
-                mergeHeadToSinglyLinkedList(listA, mergeList);
+                mergeList.insertNode(listA.removeHead());
             } else {
-                mergeHeadToSinglyLinkedList(listB, mergeList);
+                mergeList.insertNode(listB.removeHead());
             }
         }
 
-        while (listA.head != null) {
-            mergeHeadToSinglyLinkedList(listA, mergeList);
+        while (!listA.isEmpty()) {
+            mergeList.insertNode(listA.removeHead());
         }
 
-        while (listB.head != null) {
-            mergeHeadToSinglyLinkedList(listB, mergeList);
+        while (!listB.isEmpty()) {
+            mergeList.insertNode(listB.removeHead());
         }
 
         return mergeList;
