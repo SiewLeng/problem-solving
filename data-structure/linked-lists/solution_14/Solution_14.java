@@ -47,36 +47,26 @@ class DoublyLinkedList {
 
     public void sortedInsert(int data) {
         DoublyLinkedListNode node = new DoublyLinkedListNode(data);
-        DoublyLinkedListNode curr = null;
-        if (node.data > this.head.data) {
-            curr = this.head;
-            while (curr != null) {
-                if (node.data > curr.data) {
-                    curr = curr.next;
-                } else {
-                    // prev.data < node.data <= curr.data
-                    break;
-                }
+        DoublyLinkedListNode curr = this.head;
+        DoublyLinkedListNode prev = curr.prev;
+        while (curr != null) {
+            if (node.data > curr.data) {
+                prev = curr;
+                curr = curr.next;
+            } else {
+                // prev.data < node.data <= curr.data
+                break;
             }
         }
-        if (curr == null) {
-            // node.data <= head.data
-            // node has to be inserted before head  node -> head
-            node.next = this.head;
-            this.head.prev = node;
-            this.head = node;
-        } else {
-            // node.data > head.data
-            // prev.data < node.data <= curr.data
-            // prev <- node <- curr; node has to be inserted between prev and curr
-            DoublyLinkedListNode prev = curr.prev;
+    
+        if (prev != null) prev.next = node;
+        node.prev = prev;
+        
+        node.next = curr;
+        if (curr != null) curr.prev = node;
 
-            prev.next = node;
-            node.prev = prev;
-
-            node.next = curr;
-            curr.prev = node;
-        }
+        if (prev == null) this.head = node;
+        if (curr == null) this.tail = node;
     }
 
     public void printDoublyLinkedList(BufferedWriter bw, String sep) throws IOException {
