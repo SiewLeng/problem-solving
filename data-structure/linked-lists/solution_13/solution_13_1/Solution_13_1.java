@@ -1,6 +1,6 @@
 // https://www.hackerrank.com/challenges/find-the-merge-point-of-two-joined-linked-lists/problem?isFullScreen=true
 
-package solution_13;
+package solution_13.solution_13_1;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -92,7 +92,7 @@ class SinglyLinkedList {
 
 }
 
-public class Solution_13 {
+public class Solution_13_1 {
 
     public static SinglyLinkedList getSinglyLinkedList(BufferedReader br) throws IOException {
         SinglyLinkedList llist = new SinglyLinkedList();
