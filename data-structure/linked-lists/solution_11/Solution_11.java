@@ -43,28 +43,27 @@ class SinglyLinkedList {
     }
 
     public void removeDuplicatedValues() {
-        SinglyLinkedListNode prev = null;
-        SinglyLinkedListNode curr = this.head;
-        SinglyLinkedListNode next = curr.next;
+        if (this.head != null && this.head.next != null) {
+            SinglyLinkedListNode prev = this.head;
+            SinglyLinkedListNode curr = prev.next;
+            SinglyLinkedListNode next = curr.next;
 
-        // // when curr is at the tail, don't shift to left.
-        while (next != null) {
-            prev = curr;
-            curr = next;
-            next = curr.next;
+            while (curr != null) {
+                if (prev.data == curr.data) {
+                    // prev -> curr -> next
+                    // remove curr
+                    // link pre to next
+                    prev.next = next;
+                    curr.next = null;
 
-            if (prev.data == curr.data) {
-                // prev -> curr -> next
-                // remove curr
-                // link pre to next
-                prev.next = next;
-                curr.next = null;
-
-                // update the curr to prev since curr is removed
-                // on next iteration next will be curr
-                curr = prev;
-                next = curr.next;
-                if (next == null) this.tail = prev;
+                    curr = next;
+                    next = curr != null ? curr.next : null;
+                    if (next == null) this.tail = prev;
+                } else {
+                    prev = curr;
+                    curr = next;
+                    next = curr != null ? curr.next : null;
+                }
             }
         }
     }
