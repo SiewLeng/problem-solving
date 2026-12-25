@@ -1,6 +1,6 @@
 // https://www.hackerrank.com/challenges/delete-duplicate-value-nodes-from-a-sorted-linked-list/problem?isFullScreen=true
 
-package solution_11;
+package solution_11.solution_11_1;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -80,7 +80,7 @@ class SinglyLinkedList {
     }
 }
 
-public class Solution_11 {
+public class Solution_11_1 {
 
     public static SinglyLinkedList getSinglyLinkedList(BufferedReader br) throws IOException {
         SinglyLinkedList llist = new SinglyLinkedList();
