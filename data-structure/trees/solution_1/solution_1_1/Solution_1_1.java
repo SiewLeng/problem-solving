@@ -52,7 +52,7 @@ class Tree {
         Node node = new Node(data);
         Node curr = this.root;
         while (true) {
-            if (node.data < curr.data) {
+            if (node.data <= curr.data) {
                 if (curr.left != null) {
                     curr = curr.left;
                 } else {

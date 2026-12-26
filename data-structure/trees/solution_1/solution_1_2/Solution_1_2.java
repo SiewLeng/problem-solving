@@ -54,7 +54,7 @@ class Tree {
         Node prev = null;
         boolean travelLeft = false;
         while (curr != null) {
-            if (node.data < curr.data) {
+            if (node.data <= curr.data) {
                 prev = curr;
                 curr = curr.left;
                 travelLeft = true;
