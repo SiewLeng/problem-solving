@@ -86,7 +86,7 @@ public class Solution_2 {
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out))) {
             Tree tree = getATree(br);
-            List<Integer> preOrderList = tree.preOrder();
+            List<Integer> preOrderList = tree.postOrder();
             String result = preOrderList.stream().map(i -> String.valueOf(i)).collect(Collectors.joining(" "));
             bw.write(result);
         }
