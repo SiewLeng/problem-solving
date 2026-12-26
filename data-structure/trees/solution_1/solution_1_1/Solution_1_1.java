@@ -1,6 +1,6 @@
 // https://www.hackerrank.com/challenges/tree-preorder-traversal/problem?isFullScreen=true
 
-package solution_1;
+package solution_1.solution_1_1;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -71,7 +71,7 @@ class Tree {
     }
 }
 
-public class Solution_1 {
+public class Solution_1_1 {
 
     public static Tree getATree(BufferedReader br) throws IOException {
         int n = Utility.convertLineToInt(br.readLine());
