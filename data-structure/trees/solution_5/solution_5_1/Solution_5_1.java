@@ -93,7 +93,7 @@ class Tree {
         breadthFirstTraversal(nodesAtNextHeight, record);
     }
 
-    public List<Integer> topTreeView() throws IOException {
+    public List<Integer> topTreeView() {
         List<Object> nodeHorizontalDistance = new ArrayList<>();
         nodeHorizontalDistance.add(this.root);
         nodeHorizontalDistance.add(0);
