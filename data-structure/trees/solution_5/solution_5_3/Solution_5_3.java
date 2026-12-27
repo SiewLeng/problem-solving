@@ -19,11 +19,13 @@ class Node {
     Node left;
     Node right;
     int horizontalDistance;
+    int depth;
 
     public Node(int data) {
         this.data = data;
         this.left = null;
         this.right = null;
+        this.depth = 0;
         this.horizontalDistance = 0;
     }
 }
@@ -62,31 +64,42 @@ class Tree {
         } 
     }
 
-    private void depthFirstTraversal(Node node, Map<Integer, Integer> record) {
+    private void depthFirstTraversal(Node node, Map<Integer, Node> record) {
         if (node == null) return;
 
         Node left = node.left;
         Node right = node.right;
        
         if (!record.containsKey(node.horizontalDistance)) {
-            record.put(node.horizontalDistance, node.data);
+            record.put(node.horizontalDistance, node);
+        } else {
+            Node oldNode = record.get(node.horizontalDistance);
+            if (node.depth < oldNode.depth) {
+                record.put(node.horizontalDistance, node);
+            }
         }
 
-        if (left != null) left.horizontalDistance = node.horizontalDistance - 1;
-        if (right != null) right.horizontalDistance = node.horizontalDistance + 1;
+        if (left != null) { 
+            left.horizontalDistance = node.horizontalDistance - 1;
+            left.depth = node.depth + 1;
+        }
+        if (right != null) { 
+            right.horizontalDistance = node.horizontalDistance + 1;
+            right.depth = node.depth + 1;
+        }
 
         depthFirstTraversal(left, record);
         depthFirstTraversal(right, record);
     }   
 
     public List<Integer> topTreeView() {
-        Map<Integer, Integer> record = new TreeMap<>();
+        Map<Integer, Node> record = new TreeMap<>();
         this.root.horizontalDistance = 0;
         depthFirstTraversal(this.root, record);
         
         List<Integer> topTreeViewValues = new ArrayList<>();
         for (int horizontalDistance : record.keySet()) {
-            topTreeViewValues.add(record.get(horizontalDistance));
+            topTreeViewValues.add(record.get(horizontalDistance).data);
         }
         return topTreeViewValues;
     }
