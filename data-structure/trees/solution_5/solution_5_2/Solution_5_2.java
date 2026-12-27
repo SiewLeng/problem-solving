@@ -7,9 +7,11 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.TreeMap;
 import utility.Utility;
 
@@ -17,13 +19,13 @@ class Node {
     int data;
     Node left;
     Node right;
-    int nodeHorizontalDistance;
+    int horizontalDistance;
 
     public Node(int data) {
         this.data = data;
         this.left = null;
         this.right = null;
-        this.nodeHorizontalDistance = 0;
+        this.horizontalDistance = 0;
     }
 }
 
@@ -61,48 +63,32 @@ class Tree {
         } 
     }
 
-    private static void breadthFirstTraversal(
-        List<List<Object>> nodesAtSameHeight, Map<Integer, Integer> record) {
-        if (nodesAtSameHeight.isEmpty()) return;
-
-        List<List<Object>> nodesAtNextHeight = new ArrayList<>();
-        for (List<Object> nodeWithHorizontal : nodesAtSameHeight) {
-            Node node = (Node) nodeWithHorizontal.get(0);
-            int nodeHorizontalDistance = (int) nodeWithHorizontal.get(1);
-
+    public List<Integer> topTreeView() {
+        Map<Integer, Integer> record = new TreeMap<>();
+        Queue<Node> queue = new ArrayDeque<>();
+        this.root.horizontalDistance = 0;
+        queue.add(this.root);
+        while (!queue.isEmpty()) {
+            Node node = queue.remove();
+            
             // update the record
-            // key of record holds the horizontal distance
-            if (!record.containsKey(nodeHorizontalDistance)) {
-                record.put(nodeHorizontalDistance, node.data);
+            // key of record store the horizontal distance of node
+            if (!record.containsKey(node.horizontalDistance)) {
+                record.put(node.horizontalDistance, node.data);
             }
-
-            // uppdate the nodesAtNextHeight
+            
+            // push in the children to the queue as the parent is dequed
             Node left = node.left;
             Node right = node.right;
             if (left != null) {
-                List<Object> leftNodeWithHorizontal = new ArrayList<>();
-                leftNodeWithHorizontal.add(left);
-                leftNodeWithHorizontal.add(nodeHorizontalDistance - 1);
-                nodesAtNextHeight.add(leftNodeWithHorizontal);
+                left.horizontalDistance = node.horizontalDistance - 1;
+                queue.add(left);
             }
             if (right != null) {
-                List<Object> rightNodeWithHorizontal = new ArrayList<>();
-                rightNodeWithHorizontal.add(right);
-                rightNodeWithHorizontal.add(nodeHorizontalDistance + 1);
-                nodesAtNextHeight.add(rightNodeWithHorizontal);
+                right.horizontalDistance = node.horizontalDistance + 1;
+                queue.add(right);
             }
         }
-        breadthFirstTraversal(nodesAtNextHeight, record);
-    }
-
-    public List<Integer> topTreeView() throws IOException {
-        List<Object> nodeHorizontalDistance = new ArrayList<>();
-        nodeHorizontalDistance.add(this.root);
-        nodeHorizontalDistance.add(0);
-        List<List<Object>> nodesAtZeroHeight = new ArrayList<>();
-        nodesAtZeroHeight.add(nodeHorizontalDistance);
-        Map<Integer, Integer> record = new TreeMap<>();
-        breadthFirstTraversal(nodesAtZeroHeight, record);
         List<Integer> topTreeViewValues = new ArrayList<>();
         for (int key : record.keySet()) {
             topTreeViewValues.add(record.get(key));
