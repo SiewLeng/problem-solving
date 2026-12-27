@@ -95,6 +95,7 @@ class Tree {
     public List<Integer> topTreeView() {
         Map<Integer, Node> record = new TreeMap<>();
         this.root.horizontalDistance = 0;
+        this.root.depth = 0;
         depthFirstTraversal(this.root, record);
         
         List<Integer> topTreeViewValues = new ArrayList<>();
