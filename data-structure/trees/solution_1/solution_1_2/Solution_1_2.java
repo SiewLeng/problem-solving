@@ -27,8 +27,8 @@ class Node {
 class Tree {
     public Node root;
 
-    public Tree(Node root) {
-        this.root = root;
+    public Tree() {
+        this.root = null;
     }
 
     public static void visit(Node node, List<Integer> preOrderList) {
@@ -50,24 +50,28 @@ class Tree {
 
     public void insertNode(int data) {
         Node node = new Node(data);
-        Node curr = this.root;
-        Node prev = null;
-        boolean travelLeft = false;
-        while (curr != null) {
-            if (node.data <= curr.data) {
-                prev = curr;
-                curr = curr.left;
-                travelLeft = true;
-            } else if (node.data > curr.data) {
-                prev = curr;
-                curr = curr.right;
-                travelLeft = false;
-            }
-        }
-        if (travelLeft) {
-            if (prev != null) prev.left = node;
+        if (this.root == null) {
+           this.root = node; 
         } else {
-            if (prev != null) prev.right = node;
+            Node curr = this.root;
+            Node prev = null;
+            boolean travelLeft = false;
+            while (curr != null) {
+                if (node.data <= curr.data) {
+                    prev = curr;
+                    curr = curr.left;
+                    travelLeft = true;
+                } else if (node.data > curr.data) {
+                    prev = curr;
+                    curr = curr.right;
+                    travelLeft = false;
+                }
+            }
+            if (travelLeft) {
+                if (prev != null) prev.left = node;
+            } else {
+                if (prev != null) prev.right = node;
+            }
         }
     }
 }
@@ -77,8 +81,8 @@ public class Solution_1_2 {
     public static Tree getATree(BufferedReader br) throws IOException {
         int n = Utility.convertLineToInt(br.readLine());
         int[] datas = Utility.convertLineToIntArray(br.readLine());
-        Tree tree = new Tree(new Node(datas[0]));
-        for (int i = 1; i < n; i++) {
+        Tree tree = new Tree();
+        for (int i = 0; i < n; i++) {
             tree.insertNode(datas[i]);
         }
         return tree;
