@@ -7,6 +7,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.util.ArrayList;
 import java.util.List;
 
 import utility.Utility;
@@ -30,7 +31,7 @@ class Tree {
         this.root = null;
     }
 
-    public void insertNode(int data) {
+    public void insert(int data) {
         Node node = new Node(data);
         if (this.root == null) {
             this.root = node;
@@ -45,7 +46,7 @@ class Tree {
                         break;
                     }
                 } else if (node.data > curr.data) {
-                    if (curr.right != null) {
+                     if (curr.right != null) {
                         curr = curr.right;
                     } else {
                         curr.right = node;
@@ -53,7 +54,19 @@ class Tree {
                     }
                 }
             }
-        } 
+        }
+    }
+
+    public static void preOrderTraversal(Node node, List<Integer> result) {
+        if (node != null) {
+            result.add(node.data);
+
+            Node left = node.left;
+            Node right = node.right;
+            if (left != null) preOrderTraversal(left, result);
+            if (right != null) preOrderTraversal(right, result);
+        }
+
     }
 
 }
@@ -65,7 +78,7 @@ public class Solution_7 {
         int[] datas = Utility.convertLineToIntArray(br.readLine());
         Tree tree = new Tree();
         for (int i = 0; i < n; i++) {
-            tree.insertNode(datas[i]);
+            tree.insert(datas[i]);
         }
         return tree;
     }
@@ -75,7 +88,9 @@ public class Solution_7 {
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out))) {
             Tree tree = getATree(br);
-           
+            List<Integer> result = new ArrayList<>();
+            Tree.preOrderTraversal(tree.root, result);
+            Utility.printIntArrayList(result, bw);
         }
     }
     
