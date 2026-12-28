@@ -17,15 +17,11 @@ class Node {
     int data;
     Node left;
     Node right;
-    int horizontalDistance;
-    int depth;
 
     public Node(int data) {
         this.data = data;
         this.left = null;
         this.right = null;
-        this.depth = 0;
-        this.horizontalDistance = 0;
     }
 }
 
