@@ -8,9 +8,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 import utility.Utility;
 
 
@@ -93,13 +94,15 @@ class Tree {
     }   
 
     public List<Integer> topTreeView() {
-        Map<Integer, Node> record = new TreeMap<>();
+        Map<Integer, Node> record = new HashMap<>();
         this.root.horizontalDistance = 0;
         this.root.depth = 0;
         depthFirstTraversal(this.root, record);
         
         List<Integer> topTreeViewValues = new ArrayList<>();
-        for (int horizontalDistance : record.keySet()) {
+        List<Integer> horizontalDistances = new ArrayList<>(record.keySet());
+        Collections.sort(horizontalDistances);
+        for (int horizontalDistance : horizontalDistances) {
             topTreeViewValues.add(record.get(horizontalDistance).data);
         }
         return topTreeViewValues;
