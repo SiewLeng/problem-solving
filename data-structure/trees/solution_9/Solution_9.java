@@ -63,7 +63,7 @@ class Tree {
                 curr = curr.left;
             } else if (v1 > curr.data && v2 > curr.data) {
                 curr = curr.right;
-            } else if (v1 < curr.data && v2 > curr.data) {
+            } else if (v1 <= curr.data && v2 >= curr.data) {
                 break;
             }
         }
