@@ -4,14 +4,12 @@ package solution_10;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import utility.Utility;
 
 class Node {
@@ -28,7 +26,7 @@ class Node {
     }
 
     public String toString() {
-        return "{" + "data:" + this.data + " depth:" + this.depth + "}";
+        return this == null ? null: "{" + "data:" + this.data + " depth:" + this.depth + "}";
     }
 }
 
@@ -78,31 +76,23 @@ class Tree {
 
 public class Solution_10 {
 
-    public static void swapNodeForQuery(int query, Tree tree, BufferedWriter bw) throws IOException {
-        bw.write("query: " + query + "\n");
+    public static void swapNodeForAQuery(int query, Tree tree) {
         for (int i = query ; i <= tree.height; i += query) {
-            bw.write("i: "+ i + "\n");
             List<Node> nodes = tree.depthNodesMap.get(i);
             for (Node node : nodes) {
-                bw.write("node: " + node.toString() + "\n");
-                bw.write("node.left: " + (node.left == null ? null : node.left.toString()) + "\n");
-                bw.write("node.right: " + (node.right == null ? null : node.right.toString()) + "\n");
                 Node left = node.left;
                 Node right = node.right;
                 node.left = right;
                 node.right = left;
-                bw.write("node_: " + node.toString() + "\n");
-                bw.write("node.left_: " + (node.left == null ? null : node.left.toString()) + "\n");
-                bw.write("node.right_: " + (node.right == null ? null : node.right.toString()) + "\n");
             }
         }
     }
 
-    public static Tree constructTree(List<List<Integer>> indexes, BufferedWriter bw) throws IOException {
+    public static Tree constructTree(List<List<Integer>> indexes) {
 
-        List<Node> nodes = new ArrayList<>();
+        List<Node> nodes = new ArrayList<>(indexes.size()); // empty array with inital capacity
         for (int i = 0; i < indexes.size(); i++) {
-            nodes.add(new Node(i + 1));
+            nodes.add(i, new Node(i + 1));
         }
 
         Tree tree = new Tree();
@@ -121,22 +111,12 @@ public class Solution_10 {
         return tree;
     }
 
-    public static List<List<Integer>> swapNodes(List<List<Integer>> indexes, List<Integer> queries, BufferedWriter bw) throws IOException {
-        Tree tree = constructTree(indexes, bw);
-
-        bw.write("tree.height: " + tree.height + "\n");
-        
-        Map<Integer, List<Node>> map = tree.depthNodesMap;
-
-        for (Entry<Integer, List<Node>> entry: map.entrySet()) {
-            bw.write("depth: " + String.valueOf(entry.getKey()) + "\n");
-            bw.write("nodes: " + entry.getValue().toString() + "\n");
-        }
-
+    public static List<List<Integer>> swapNodes(List<List<Integer>> indexes, List<Integer> queries) {
+        Tree tree = constructTree(indexes);
         
         List<List<Integer>> results = new ArrayList<>();
         for (int query: queries) {
-            swapNodeForQuery(query, tree, bw);
+            swapNodeForAQuery(query, tree);
             List<Integer> nodeValues = new ArrayList<>();
             Tree.inOrderTraversal(tree.root, nodeValues);
             results.add(nodeValues);
@@ -162,9 +142,9 @@ public class Solution_10 {
                 queries.add(query);
             }
 
-            List<List<Integer>> results = swapNodes(indexes, queries, bw);
+            List<List<Integer>> results = swapNodes(indexes, queries);
             for (List<Integer> result: results) {
-                bw.write(result.toString());
+                Utility.printIntArrayList(result, bw);
                 bw.newLine();
             }
         } catch (Exception e) {
