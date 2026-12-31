@@ -1,6 +1,6 @@
 // https://www.hackerrank.com/challenges/is-binary-search-tree/problem
 
-package solution_12;
+package solution_12.solution_12_2;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -39,11 +39,20 @@ class Tree {
     }
 
     boolean checkBST(Node node, int min, int max) {
-        if (node == null) return true;
-        return 
-            checkValidNode(node, min, max) &&
-            checkBST(node.left, min, node.data) &&
-            checkBST(node.right, node.data, max);
+        if (!(checkValidNode(node, min, max))) {
+            return false;
+        }
+        if (node.left != null) {
+            if (!checkBST(node.left, min, node.data)) {
+                return false;
+            }
+        }
+         if (node.right != null) {
+            if (!checkBST(node.right, node.data, max)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     static void inOrderTraversal(Node node, List<Node> nodes) {
@@ -84,7 +93,7 @@ class Tree {
 
 }
 
-public class Solution_12 {
+public class Solution_12_2 {
 
     public static void main(String[] args) {
         try(

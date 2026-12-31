@@ -1,0 +1,40 @@
+// https://leetcode.com/problems/kth-ancestor-of-a-tree-node/description/
+
+parent[v] = parent of nodes with index v = node with index v.
+
+up[v][j] = 2^j - th ancestor of nodes with index v.
+
+up[v][0] = 1st ancestor of nodes[v] = parent[v]
+up[v][1] = 2nd ancestor of nodes[v] = first ancestor of up[v][0] = up[ up[v][0] ][0]
+up[v][2] = 4th ancestor of nodes[v] = 2 ancestors of up[v][1] = up[ up[v][1] ][1]
+up[v][3] = 8th ancestor of nodes[v] = 4 ancestors of up[v][2] = up[ up[v][2] ][2]
+up[v][4] = 16th ancestor of nodes[v] = 8 ancestors of up[v][3] = up[ up[v][3] ][3]
+
+up[v][j] = up[ up[v][j - 1] ][j - 1]
+
+
+2^(j) - 2^(j - 1) = 2^(j - 1)
+
+19 = 19 % 2 = 1 => 1 x 2^0
+
+19 / 2 = 9
+9 % 2 = 1 => 1 x 2^1
+
+9 / 2 = 4
+4 % 2 = 0 => 0 x 2^2
+
+4 / 2 = 2
+2 % 2 = 0 => 0 x 2^3
+
+2 / 2 = 1 
+1 % 2 = 1  => 1 x 2^4
+
+1 / 2 = 0
+
+19 = 1 x 2^0 +  1 x 2^1 + 1 x 2^4
+
+ 
+
+
+
+ 
